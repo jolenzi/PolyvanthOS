@@ -48,6 +48,10 @@ security issue, see [SECURITY.md](SECURITY.md).
 
 See [AUTHORS](AUTHORS).
 
+## Credits
+
+Built with [Cephant](https://github.com/jolenzi/cephant), the PHP-to-C compiler in `tools/cephant`.
+
 ## License
 
 GPL-2.0-only. See LICENSE. Limine is BSD-2-Clause and keeps its own license.
