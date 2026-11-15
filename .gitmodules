@@ -2,3 +2,6 @@
 	path = limine
 	url = https://github.com/limine-bootloader/limine
 	branch = v11.x-binary
+[submodule "tools/cephant"]
+	path = tools/cephant
+	url = git@github.com:jolenzi/cephant.git

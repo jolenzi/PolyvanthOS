@@ -3,7 +3,7 @@
 
 PHP      = php
 CC       = clang
-POLYC     = tools/polyc/polyc
+CEPHANT     = tools/cephant/cephant
 CFLAGS    = --target=x86_64-unknown-none-elf -std=gnu11 -O2 -g -Wall -Wextra \
             -ffreestanding -fno-stack-protector -fno-pic \
             -mno-red-zone -mcmodel=kernel -mno-sse -mno-mmx -Inative -Ibuild/gen
@@ -17,19 +17,19 @@ ISO      = polyvanthos.iso
 
 all: $(ISO)
 
-# polyc compiles all the PHP in one run. It writes polyc.h and one .c file per source file, and
+# cephant compiles all the PHP in one run. It writes cephant.h and one .c file per source file, and
 # leaves a file alone when its contents did not change, so only real changes are rebuilt.
-build/gen/.stamp: $(PHP_SRCS) $(shell find tools/polyc/src -name '*.php') $(POLYC)
+build/gen/.stamp: $(PHP_SRCS) $(shell find tools/cephant/src -name '*.php') $(CEPHANT)
 	@mkdir -p build/gen
-	$(PHP) $(POLYC) --psr4 Polyvanthos=src --out build/gen $(PHP_SRCS)
+	$(PHP) $(CEPHANT) --psr4 Polyvanthos=src --out build/gen $(PHP_SRCS)
 	@touch $@
 
-$(GEN_C) build/gen/polyc.h: build/gen/.stamp ;
+$(GEN_C) build/gen/cephant.h: build/gen/.stamp ;
 
 kernel: $(OBJS) $(LINKER)
 	ld.lld -nostdlib -static -z max-page-size=0x1000 -T $(LINKER) -o $@ $(OBJS)
 
-build/%.o: build/gen/%.c build/gen/polyc.h $(wildcard native/*.h)
+build/%.o: build/gen/%.c build/gen/cephant.h $(wildcard native/*.h)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -57,18 +57,18 @@ clean:
 
 # Formatting, syntax and licensing checks
 NATIVE_HEADERS = $(wildcard native/*.h)
-# The programs in tools/polyc/tests/errors are wrong on purpose, some of them even for PHP itself
-TOOL_PHP       = $(shell find tools -name '*.php' -not -path '*/tests/errors/*') $(POLYC)
+# The programs in tools/cephant/tests/errors are wrong on purpose, some of them even for PHP itself
+TOOL_PHP       = $(shell find tools -name '*.php' -not -path '*/tests/errors/*') $(CEPHANT)
 
 check:
 	clang-format --dry-run --Werror $(NATIVE_HEADERS)
 	@for f in $(PHP_SRCS) $(TOOL_PHP); do $(PHP) -l $$f > /dev/null || exit 1; done
 	reuse lint
 
-# Compile test programs with polyc, run them on this computer, and check the compiler
+# Compile test programs with cephant, run them on this computer, and check the compiler
 # rejects bad programs
 test-compiler:
-	$(PHP) tools/polyc/tests/run.php
+	$(PHP) tools/cephant/tests/run.php
 
 # Boot in QEMU and check the selftest finishes without a panic
 test: $(ISO)

@@ -22,14 +22,14 @@ make the ISO bootable.
 | `make` | Builds the kernel and the ISO (`polyvanthos.iso`). |
 | `make run` | Builds, then boots the ISO in QEMU. Output shows in your terminal. Press Ctrl+A then X to quit. |
 | `make check` | Checks formatting of `native/` with `clang-format`, PHP syntax with `php -l`, and licensing with `reuse lint`. |
-| `make test-compiler` | Runs the polyc tests: compiles test programs and runs them on this computer, and checks that bad programs are rejected. |
+| `make test-compiler` | Runs the cephant tests: compiles test programs and runs them on this computer, and checks that bad programs are rejected. |
 | `make test` | Boots the ISO in QEMU for up to 15 seconds and checks the serial log. |
 | `make clean` | Removes `build/`, `kernel`, `iso/` and the ISO file. |
 
 ## How the build works
 
-There are two steps before the usual C build. First `tools/polyc/polyc` compiles all the PHP
-in `src/` in one run. It writes `build/gen/polyc.h` and one C file per PHP file under
+There are two steps before the usual C build. First `tools/cephant/cephant` compiles all the PHP
+in `src/` in one run. It writes `build/gen/cephant.h` and one C file per PHP file under
 `build/gen/`. It leaves a file alone when its contents did not change, so only real changes are
 rebuilt. Then each generated C file is compiled to an object file under `build/`, and the `.S`
 assembly file goes through the same compiler. Finally `ld.lld` links everything into one file called
@@ -50,7 +50,7 @@ are off. Each flag turns one of them off or fixes one problem.
 | Flag | Why |
 |---|---|
 | `--target=x86_64-unknown-none-elf` | Build for bare metal, not for Linux. No system headers or libraries get pulled in. |
-| `-std=gnu11` | The language version. polyc's output needs compound literals, `_Static_assert` and GNU attributes, which this has. |
+| `-std=gnu11` | The language version. cephant's output needs compound literals, `_Static_assert` and GNU attributes, which this has. |
 | `-ffreestanding` | Don't assume a C library exists. |
 | `-fno-stack-protector` | Stack canaries need a runtime helper and a value to check against. |
 | `-fno-pic` | The kernel sits at a fixed address, so position-independent code would only slow it down. |
@@ -70,7 +70,7 @@ default of 2 MiB. That keeps the file small and matches the page size we'll use 
 be changed by the formatter. To fix a file, run `clang-format -i <file>`. (The PHP is not
 formatted by a tool. Follow the style of the files around it.)
 
-`php -l` checks that every PHP file in `src/` and `tools/` is valid PHP. That matters because polyc
+`php -l` checks that every PHP file in `src/` and `tools/` is valid PHP. That matters because cephant
 accepts a subset of PHP: the sources are still real PHP files that an editor understands.
 
 `reuse lint` checks that every file has a copyright and a license. Source files carry two header
@@ -78,10 +78,10 @@ lines, and files that can't hold comments (like images) are covered by `REUSE.to
 
 ## The compiler tests
 
-`make test-compiler` runs `php tools/polyc/tests/run.php`. Every file in `tools/polyc/tests/cases/`
-that starts with `// expect:` lines is compiled by polyc, built with the computer's own C compiler,
-and run, and the output has to match. Every file in `tools/polyc/tests/errors/` has to be
-rejected with the message named in its `// error:` line. See [the compiler](tools/polyc.md).
+`make test-compiler` runs `php tools/cephant/tests/run.php`. Every file in `tools/cephant/tests/cases/`
+that starts with `// expect:` lines is compiled by cephant, built with the computer's own C compiler,
+and run, and the output has to match. Every file in `tools/cephant/tests/errors/` has to be
+rejected with the message named in its `// error:` line. See [the compiler](https://github.com/jolenzi/cephant/blob/main/docs/compiler.md).
 
 ## The boot test
 

@@ -109,7 +109,7 @@ reading past the end of the string.
 number of extra arguments into an array, and that is how the method sees them.
 
 PHP values have a type, but a C vararg list does not, and the kernel has no type information at
-run time. So polyc passes every extra argument as one 64-bit word: whole numbers are widened (a
+run time. So cephant passes every extra argument as one 64-bit word: whole numbers are widened (a
 negative number is sign-extended), a string is passed as its address, `null` as 0. A call like
 `printf("%d %s", -1, "x")` becomes a count plus an array of two words.
 

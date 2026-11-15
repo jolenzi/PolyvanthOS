@@ -81,7 +81,7 @@ code  0x00209A0000000000
 data  0x0000920000000000
 ```
 
-The code builds them with `0x9A << 40`. In PHP every number is 64 bits wide, and polyc writes
+The code builds them with `0x9A << 40`. In PHP every number is 64 bits wide, and cephant writes
 the C so that the shift is done in 64 bits too. (In plain C, shifting a 32-bit `int` by 40 is
 undefined, so that is a trap the compiler steps around for you.)
 
@@ -104,7 +104,7 @@ address right after the 2-byte limit, with nothing in between. The limit is "siz
 that is how the instruction defines it, so a 40-byte table has a limit of 39.
 
 `TablePointer` is shared with the IDT, because `lidt` reads the same shape. `GDT::init` fills in
-a static instance when it runs. It can't be done in the declaration, because polyc only accepts
+a static instance when it runs. It can't be done in the declaration, because cephant only accepts
 plain constants as the starting value of a static property, and the table's address is not one.
 
 ## The TSS

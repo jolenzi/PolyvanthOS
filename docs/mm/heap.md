@@ -179,7 +179,7 @@ A failure panics with the reason, and `make test` fails if the log contains `PAN
 - **A buffer overflow ruins the next label.** Writing past the end of a block overwrites the
   neighbour's label. `kfree` can catch it through the magic stamp, but only when it is later
   freed. A guard word after each block would catch it sooner.
-- **No `new` and `delete` in the kernel.** polyc can build `new Block()` on top of an allocator it is
+- **No `new` and `delete` in the kernel.** cephant can build `new Block()` on top of an allocator it is
   given (the `--allocator` option, for example `Polyvanthos\Mm\Heap::kmalloc`), but the kernel does
   not use `new` yet and there is no `delete`. An object would be given back with an explicit
   `Heap::kfree(Mem::addr($object))`.

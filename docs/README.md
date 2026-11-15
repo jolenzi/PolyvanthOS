@@ -11,7 +11,7 @@ The folders match the source tree, so the page for `src/lib/Kprintf.php` is
 - [Roadmap](roadmap.md): what is done and what comes next, as a checklist.
 - [The language](language.md): the subset of PHP the kernel is written in, and what each part of it
   turns into in C.
-- [The compiler](tools/polyc.md): how polyc turns PHP into C, how to use it, and how it is tested.
+- [The compiler](https://github.com/jolenzi/cephant/blob/main/docs/compiler.md): how cephant turns PHP into C, how to use it, and how it is tested.
 - [Building and testing](build.md): the Makefile, what each compiler flag is for, the ISO, and
   how to debug a crash.
 

@@ -2,13 +2,13 @@
 
 The kernel is written in a subset of PHP. This page says what is in the subset, what each part
 turns into in C, and where it differs from the PHP you know. The compiler that does the turning is
-described in [tools/polyc.md](tools/polyc.md).
+described in [the Cephant docs](https://github.com/jolenzi/cephant/blob/main/docs/compiler.md).
 
 ## What "PHP" means here
 
 The files are real PHP. An editor understands them, and `php -l` accepts them. But PHP never runs
 them. There is no PHP interpreter in the kernel, because there is no operating system for one to
-run on. Instead `polyc` reads the files and writes C, and clang compiles the C.
+run on. Instead `cephant` reads the files and writes C, and clang compiles the C.
 
 That has a few consequences:
 
@@ -48,7 +48,7 @@ debugger or in `addr2line` output.
 | `?SomeClass`, `?string` | the same, may be `NULL` | `null` is a null pointer |
 
 `u8`, `u64` and the others are not PHP types, but PHP does not check type names when it reads a
-file, so they are accepted by `php -l`. polyc gives them their meaning. They are always these
+file, so they are accepted by `php -l`. cephant gives them their meaning. They are always these
 types, whatever namespace the file is in.
 
 One limit comes from PHP, which takes `u64` for a class name: it refuses a starting value on a
@@ -65,11 +65,11 @@ Everything is a whole number, and all the arithmetic is done in 64 bits:
 
 - If either side is `u64`, the result is `u64`. Otherwise it is `i64`.
 - Storing a number into something smaller (a `u8` variable, a `u32` parameter, a `u16` property)
-  cuts it down. `Port::outb($port, 0x1FF)` sends `0xFF`. This is the same as a C cast, and polyc
+  cuts it down. `Port::outb($port, 0x1FF)` sends `0xFF`. This is the same as a C cast, and cephant
   writes the cast out, so the C compiler never has to guess.
 - Comparisons turn both sides into the same type first, so comparing a `u64` with a negative
   number gives the answer you would get from the unsigned maths. Nothing is silently wrong
-  because of C's conversion rules, which is the main reason polyc works this way.
+  because of C's conversion rules, which is the main reason cephant works this way.
 - A literal is written again for each type it is used as. `0x8000000000000000` is a valid `u64`.
   Decimal literals must fit in a signed 64-bit number; write bigger ones in hex.
 
@@ -159,7 +159,7 @@ inside the class. Private methods become `static` C functions, so they don't clu
 table.
 
 A class can't extend another, implement an interface, or use a trait. There is no virtual
-dispatch. If you need it, it can be added to polyc later.
+dispatch. If you need it, it can be added to cephant later.
 
 ### Structs
 
@@ -196,7 +196,7 @@ final class IDTEntry
 ### `new`
 
 `new Counter()` allocates room, sets the properties to their starting values and calls
-`__construct`. There is nothing to allocate from by default, so polyc is told which static
+`__construct`. There is nothing to allocate from by default, so cephant is told which static
 method to call, with the `--allocator Class::method` option. That method takes a size in bytes and
 returns an address, like a heap's `kmalloc`. Without the option, `new` is an error. The kernel does
 not use `new` yet, so the Makefile doesn't pass the option, but the compiler tests do. The result
@@ -243,7 +243,7 @@ Scratch space in a function, such as the digits buffer in `Kprintf::putUint`, co
 - `switch` is on whole numbers, and each `case` is a constant (a number, a character such as
   `'x'`, or a class constant). It falls through like C and PHP.
 - `continue` has to be directly inside a loop. In PHP, `continue` inside a `switch` quietly acts
-  like `break`, so polyc doesn't allow it and nobody is surprised.
+  like `break`, so cephant doesn't allow it and nobody is surprised.
 - `break` and `continue` take no level.
 
 ### `foreach`
@@ -337,4 +337,4 @@ Every message has the file and line, like `src/drivers/Serial.php:58: error: ...
 - a struct that is not the size `#[Size]` says, or a list that is not the length `#[Count]` says;
 - `return` in a function that returns `never`, or no value in a function that returns one.
 
-The tests in `tools/polyc/tests/errors/` check many of these.
+The tests in `tools/cephant/tests/errors/` check many of these.

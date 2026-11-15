@@ -47,7 +47,7 @@ mark free:     bitmap[N >> 3] &= ~(1 << (N & 7))
 `|=` sets a bit without touching the others. `&= ~mask` clears one: `~` flips the mask so every bit
 except ours is 1, and `&` keeps all of those. The code wraps these in `isUsed`, `markUsed` and
 `markFree` so the bit twiddling is written once. The bitmap is read and written one byte at a
-time with `Mem::read8` and `Mem::write8`. polyc does the maths in 64 bits, and the result is
+time with `Mem::read8` and `Mem::write8`. cephant does the maths in 64 bits, and the result is
 cut back down to a byte when it is written.
 
 ## Starting up: `PMM::init`

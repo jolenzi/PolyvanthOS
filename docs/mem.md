@@ -58,7 +58,7 @@ find every spot that touches raw memory.
 
 ## `u8()`, `i32()` and friends: choosing a size
 
-PHP has one integer type, and C has many. polyc keeps track of the size of every number (see
+PHP has one integer type, and C has many. cephant keeps track of the size of every number (see
 [the language](language.md#numbers)), and these conversions are how you change it on purpose.
 They are built into the compiler, so they are not a class and need no `use` line.
 

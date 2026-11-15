@@ -7,8 +7,8 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
-- `polyc`, a compiler from a typed subset of PHP to C. The kernel is written in PHP, and `make`
-  compiles it with polyc. The compiler has its own tests (`make test-compiler`).
+- `cephant`, a compiler from a typed subset of PHP to C. The kernel is written in PHP, and `make`
+  compiles it with cephant. The compiler has its own tests (`make test-compiler`).
 - Boot on the Limine bootloader (v11) with base revision 3.
 - COM1 serial driver (polled, 115200 8N1).
 - `kprintf` with `%c %s %d %u %x %p %%` and the `l` and `ll` length modifiers, plus a boot-time

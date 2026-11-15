@@ -55,7 +55,7 @@ src/
     PMM.php                 physical page allocator (bitmap)
     Heap.php, Block.php     kmalloc and kfree
 native/                     the few lines of C that PHP can't express (asm, memory access)
-tools/polyc/                the PHP-to-C compiler, with its tests
+tools/cephant/                the PHP-to-C compiler, with its tests
 limine.conf                 bootloader config
 Makefile                    build, run, check and test
 docs/                       these pages, laid out like src/
@@ -71,15 +71,15 @@ and the stack. That is why buffers like the one in `putUint` have a fixed size.
 **No startup code.** Nothing runs before `kmain`, and the linker script does not run the
 `.init_array` section. So a static property can only start out as a plain constant, which the
 compiler writes into the file. anything else fails to build. That is also why `GDT::init` fills in
-its `TablePointer` when it runs: the address of the table isn't a constant polyc can write into
+its `TablePointer` when it runs: the address of the table isn't a constant cephant can write into
 a declaration.
 
-**PHP, compiled to C.** The kernel is written in a typed subset of PHP. `tools/polyc` compiles it
+**PHP, compiled to C.** The kernel is written in a typed subset of PHP. `tools/cephant` compiles it
 to C, and clang builds that C for bare metal. There is no PHP at run time, no interpreter and no
 garbage collector: classes are structs, static methods are C functions, and objects are
 pointers. The only C in the repository is the handful of functions in `native/` that PHP can't
 express, such as the CPU instructions. See [the language](language.md) and
-[the compiler](tools/polyc.md).
+[the compiler](https://github.com/jolenzi/cephant/blob/main/docs/compiler.md).
 
 **Architecture code stays under `src/arch/`.** Port I/O, the GDT, the IDT and the halt
 instruction are x86 specific, and other code calls them through small classes. The goal is to
